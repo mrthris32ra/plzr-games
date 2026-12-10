@@ -1,0 +1,23 @@
+* {
+	border-radius: 20px;
+
+}
+
+
+#myChart {
+	box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.6);
+}
+
+a {text-decoration: none}
+
+body {
+	background-color: #e6ebff;
+	font-family: "comfortaa";
+	font-size: 16px;
+}
+
+.title {
+	font-weight: bold;
+	font-size: 48px;
+	color: #0026a3;
+}
