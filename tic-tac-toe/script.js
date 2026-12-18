@@ -1,9 +1,9 @@
-const cells = document.querySelectorAll(".cell");
-const statusText = document.querySelector(".status");
+const boxes = document.querySelectorAll(".cell");
+const statement = document.querySelector(".status");
 const resetButton = document.getElementById("reset");
 
-let currentPlayer = "✖️";
-let gameBoard = ["", "", "", "", "", "", "", "", ""];
+let current = "✖️";
+let board = ["", "", "", "", "", "", "", "", ""];
 let isGameActive = true;
 
 const winningCombinations = [
@@ -18,63 +18,63 @@ const winningCombinations = [
 ];
 
 function updateStatus(message) {
-  statusText.textContent = message;
+  statement.textContent = message;
 }
 
 function checkWinner() {
   for (let combination of winningCombinations) {
     const [a, b, c] = combination;
     if (
-      gameBoard[a] &&
-      gameBoard[a] === gameBoard[b] &&
-      gameBoard[a] === gameBoard[c]
+      board[a] &&
+      board[a] === board[b] &&
+      board[a] === board[c]
     ) {
       isGameActive = false;
-      updateStatus(`Winner: ${currentPlayer} 🏆`);
+      updateStatus(`Winner: ${current} 🏆`);
       return;
     }
   }
 
-  if (!gameBoard.includes("")) {
+  if (!board.includes("")) {
     isGameActive = false;
     updateStatus("It's a Draw!");
   }
 }
 
-function handleCellClick(event) {
+function clickedBox(event) {
   const cell = event.target;
   const index = cell.dataset.index;
 
-  if (gameBoard[index] !== "" || !isGameActive) {
+  if (board[index] !== "" || !isGameActive) {
     return;
   }
 
-  gameBoard[index] = currentPlayer;
-  cell.textContent = currentPlayer;
+  board[index] = current;
+  cell.textContent = current;
   cell.classList.add("taken");
 
   checkWinner();
 
   if (isGameActive) {
-    currentPlayer = currentPlayer === "✖️" ? "⭕" : "✖️";
-    updateStatus(`Player: ${currentPlayer}`);
+    current = current === "✖️" ? "⭕" : "✖️";
+    updateStatus(`Player: ${current}`);
   }
 }
 
 function resetGame() {
-  gameBoard = ["", "", "", "", "", "", "", "", ""];
+  board = ["", "", "", "", "", "", "", "", ""];
   isGameActive = true;
-  currentPlayer = "✖️";
+  current = "✖️";
 
-  cells.forEach((cell) => {
+  boxes.forEach((cell) => {
     cell.textContent = "";
     cell.classList.remove("taken");
   });
 
-  updateStatus(`Player: ${currentPlayer}`);
+  updateStatus(`Player: ${current}`);
 }
 
-cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
+boxes.forEach((cell) => cell.addEventListener("click", clickedBox));
 resetButton.addEventListener("click", resetGame);
 
-updateStatus(`Player: ${currentPlayer}`);
+updateStatus(`Player: ${current}`);
