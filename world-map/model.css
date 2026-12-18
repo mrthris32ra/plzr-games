@@ -9,12 +9,6 @@ body {
 
 a {text-decoration: none;}
 
-#map {
-	width: 100%;
-    height: 100%;
-}
-
-
 #calendar {
     font-size: 28px;
     font-weight: bold;
@@ -40,18 +34,4 @@ a {text-decoration: none;}
     position: absolute;
     font-family: "Comfortaa", sans-serif;
     z-index: 900000000;
-}
-
-#scale {
-    border: none;
-    right: 16px;
-    top: 16px;
-    position: absolute;
-    background: none;
-    width: 20px;
-    height: 20px;
-}
-
-.board.show {
-    display: block;
 }
