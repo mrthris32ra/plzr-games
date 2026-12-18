@@ -37,7 +37,7 @@ function checkWinner() {
 
   if (!board.includes("")) {
     isGameActive = false;
-    updateStatus("It's a Draw!");
+    updateStatus("✖️ and ⭕ It's a Draw");
   }
 }
 
@@ -57,7 +57,6 @@ function clickedBox(event) {
 
   if (isGameActive) {
     current = current === "✖️" ? "⭕" : "✖️";
-    updateStatus(`Player: ${current}`);
   }
 }
 
@@ -70,11 +69,9 @@ function resetGame() {
     cell.textContent = "";
     cell.classList.remove("taken");
   });
-
-  updateStatus(`Player: ${current}`);
 }
 
 boxes.forEach((cell) => cell.addEventListener("click", clickedBox));
 resetButton.addEventListener("click", resetGame);
 
-updateStatus(`Player: ${current}`);
+
