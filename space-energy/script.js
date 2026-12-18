@@ -16,8 +16,7 @@ function activate() {
 	document.getElementById("closepopup").addEventListener("click", togglepopup);
 	
 	function togglepopup() {
-		document.getElementById("open").classList.toggle('show');
-		document.getElementById("close").classList.toggle('show');
+		document.getElementById("select").classList.toggle('show');
 	}
 }
 
