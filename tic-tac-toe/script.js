@@ -69,6 +69,8 @@ function resetGame() {
     cell.textContent = "";
     cell.classList.remove("taken");
   });
+  
+  updateStatus(``);
 }
 
 boxes.forEach((cell) => cell.addEventListener("click", clickedBox));
